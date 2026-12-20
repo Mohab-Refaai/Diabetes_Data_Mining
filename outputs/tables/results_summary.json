@@ -1,0 +1,469 @@
+{
+  "dataset": {
+    "rows": 768,
+    "cols": 9,
+    "mirrors_identical": true
+  },
+  "class_counts": {
+    "Non-Diabetic": 500,
+    "Diabetic": 268
+  },
+  "missing_pct": {
+    "Pregnancies": 0.0,
+    "Glucose": 0.65,
+    "BloodPressure": 4.56,
+    "SkinThickness": 29.56,
+    "Insulin": 48.7,
+    "BMI": 1.43,
+    "DiabetesPedigreeFunction": 0.0,
+    "Age": 0.0
+  },
+  "duplicates": 0,
+  "split": {
+    "train": 614,
+    "test": 154,
+    "train_pos_rate": 0.3485342019543974,
+    "test_pos_rate": 0.35064935064935066
+  },
+  "corr_with_outcome": {
+    "Glucose": 0.493,
+    "BMI": 0.312,
+    "Age": 0.238,
+    "Pregnancies": 0.222,
+    "SkinThickness": 0.215,
+    "Insulin": 0.204,
+    "DiabetesPedigreeFunction": 0.174,
+    "BloodPressure": 0.166
+  },
+  "outliers": [
+    {
+      "method": "Standard Deviation",
+      "threshold": 2.0,
+      "flagged_records": 195,
+      "flagged_pct": 25.39
+    },
+    {
+      "method": "IQR",
+      "threshold": 1.5,
+      "flagged_records": 84,
+      "flagged_pct": 10.94
+    },
+    {
+      "method": "Z-Score",
+      "threshold": 3.0,
+      "flagged_records": 37,
+      "flagged_pct": 4.82
+    }
+  ],
+  "classification": [
+    {
+      "Model": "Baseline (majority)",
+      "Accuracy": 0.6494,
+      "Precision": 0.0,
+      "Recall": 0.0,
+      "F1": 0.0,
+      "Specificity": 1.0,
+      "ROC_AUC": 0.5,
+      "PR_AUC": 0.3506,
+      "CV_AUC": NaN,
+      "TP": 0,
+      "FP": 0,
+      "TN": 100,
+      "FN": 54
+    },
+    {
+      "Model": "Logistic Regression",
+      "Accuracy": 0.7078,
+      "Precision": 0.5714,
+      "Recall": 0.6667,
+      "F1": 0.6154,
+      "Specificity": 0.73,
+      "ROC_AUC": 0.8104,
+      "PR_AUC": 0.6653,
+      "CV_AUC": 0.8449,
+      "TP": 36,
+      "FP": 27,
+      "TN": 73,
+      "FN": 18
+    },
+    {
+      "Model": "KNN",
+      "Accuracy": 0.7468,
+      "Precision": 0.6667,
+      "Recall": 0.5556,
+      "F1": 0.6061,
+      "Specificity": 0.85,
+      "ROC_AUC": 0.8091,
+      "PR_AUC": 0.7165,
+      "CV_AUC": 0.8334,
+      "TP": 30,
+      "FP": 15,
+      "TN": 85,
+      "FN": 24
+    },
+    {
+      "Model": "Decision Tree",
+      "Accuracy": 0.6818,
+      "Precision": 0.5287,
+      "Recall": 0.8519,
+      "F1": 0.6525,
+      "Specificity": 0.59,
+      "ROC_AUC": 0.7773,
+      "PR_AUC": 0.5721,
+      "CV_AUC": 0.8025,
+      "TP": 46,
+      "FP": 41,
+      "TN": 59,
+      "FN": 8
+    },
+    {
+      "Model": "Random Forest",
+      "Accuracy": 0.7468,
+      "Precision": 0.6154,
+      "Recall": 0.7407,
+      "F1": 0.6723,
+      "Specificity": 0.75,
+      "ROC_AUC": 0.8187,
+      "PR_AUC": 0.6919,
+      "CV_AUC": 0.8408,
+      "TP": 40,
+      "FP": 25,
+      "TN": 75,
+      "FN": 14
+    },
+    {
+      "Model": "SVM",
+      "Accuracy": 0.7078,
+      "Precision": 0.6,
+      "Recall": 0.5,
+      "F1": 0.5455,
+      "Specificity": 0.82,
+      "ROC_AUC": 0.8098,
+      "PR_AUC": 0.6925,
+      "CV_AUC": 0.8493,
+      "TP": 27,
+      "FP": 18,
+      "TN": 82,
+      "FN": 27
+    }
+  ],
+  "selected_model": "SVM",
+  "threshold_tradeoff": [
+    {
+      "threshold": 0.3,
+      "Precision": 0.5658,
+      "Recall": 0.7963,
+      "F1": 0.6615,
+      "FN": 11,
+      "FP": 33
+    },
+    {
+      "threshold": 0.4,
+      "Precision": 0.6102,
+      "Recall": 0.6667,
+      "F1": 0.6372,
+      "FN": 18,
+      "FP": 23
+    },
+    {
+      "threshold": 0.5,
+      "Precision": 0.6,
+      "Recall": 0.5,
+      "F1": 0.5455,
+      "FN": 27,
+      "FP": 18
+    },
+    {
+      "threshold": 0.6,
+      "Precision": 0.6944,
+      "Recall": 0.463,
+      "F1": 0.5556,
+      "FN": 29,
+      "FP": 11
+    },
+    {
+      "threshold": 0.7,
+      "Precision": 0.7308,
+      "Recall": 0.3519,
+      "F1": 0.475,
+      "FN": 35,
+      "FP": 7
+    }
+  ],
+  "risk_band_table": [
+    {
+      "risk_band": "Low",
+      "Diabetic": 11,
+      "Non-Diabetic": 67,
+      "diabetic_share_%": 14.1
+    },
+    {
+      "risk_band": "Moderate",
+      "Diabetic": 18,
+      "Non-Diabetic": 22,
+      "diabetic_share_%": 45.0
+    },
+    {
+      "risk_band": "High",
+      "Diabetic": 25,
+      "Non-Diabetic": 11,
+      "diabetic_share_%": 69.4
+    }
+  ],
+  "k_chosen": 3,
+  "clusters_kmeans": [
+    {
+      "Cluster": 0,
+      "Size": 335,
+      "Size_%": 43.6,
+      "Pregnancies": 2.28,
+      "Glucose": 106.62,
+      "BloodPressure": 66.79,
+      "SkinThickness": 24.21,
+      "Insulin": 113.33,
+      "BMI": 28.5,
+      "DiabetesPedigreeFunction": 0.41,
+      "Age": 25.94
+    },
+    {
+      "Cluster": 1,
+      "Size": 248,
+      "Size_%": 32.3,
+      "Pregnancies": 7.37,
+      "Glucose": 130.79,
+      "BloodPressure": 78.43,
+      "SkinThickness": 30.02,
+      "Insulin": 139.63,
+      "BMI": 32.81,
+      "DiabetesPedigreeFunction": 0.46,
+      "Age": 46.04
+    },
+    {
+      "Cluster": 2,
+      "Size": 185,
+      "Size_%": 24.1,
+      "Pregnancies": 1.95,
+      "Glucose": 136.64,
+      "BloodPressure": 74.5,
+      "SkinThickness": 36.76,
+      "Insulin": 191.57,
+      "BMI": 39.15,
+      "DiabetesPedigreeFunction": 0.6,
+      "Age": 29.3
+    }
+  ],
+  "cluster_outcome_kmeans": [
+    {
+      "Cluster": 0,
+      "Diabetic": 44,
+      "Non-Diabetic": 291,
+      "diabetic_rate_%": 13.1
+    },
+    {
+      "Cluster": 1,
+      "Diabetic": 128,
+      "Non-Diabetic": 120,
+      "diabetic_rate_%": 51.6
+    },
+    {
+      "Cluster": 2,
+      "Diabetic": 96,
+      "Non-Diabetic": 89,
+      "diabetic_rate_%": 51.9
+    }
+  ],
+  "classification_summary": {
+    "best_test_auc": [
+      "Random Forest",
+      0.8187
+    ],
+    "best_test_recall": [
+      "Decision Tree",
+      0.8519
+    ],
+    "best_test_f1": [
+      "Random Forest",
+      0.6723
+    ],
+    "best_test_precision": [
+      "KNN",
+      0.6667
+    ],
+    "best_test_accuracy": [
+      "KNN",
+      0.7468
+    ],
+    "best_cv_auc": [
+      "SVM",
+      0.8493
+    ],
+    "auc_range": [
+      0.7773,
+      0.8187
+    ]
+  },
+  "scaling_classification": [
+    {
+      "model": "Logistic Regression",
+      "scaling": "none",
+      "cv_auc": 0.8407,
+      "cv_recall": 0.6963,
+      "cv_f1": 0.665,
+      "cv_accuracy": 0.7557
+    },
+    {
+      "model": "Logistic Regression",
+      "scaling": "standard",
+      "cv_auc": 0.8449,
+      "cv_recall": 0.7152,
+      "cv_f1": 0.6794,
+      "cv_accuracy": 0.7655
+    },
+    {
+      "model": "Logistic Regression",
+      "scaling": "minmax",
+      "cv_auc": 0.8421,
+      "cv_recall": 0.7058,
+      "cv_f1": 0.6637,
+      "cv_accuracy": 0.7508
+    },
+    {
+      "model": "KNN",
+      "scaling": "none",
+      "cv_auc": 0.818,
+      "cv_recall": 0.5517,
+      "cv_f1": 0.6076,
+      "cv_accuracy": 0.7508
+    },
+    {
+      "model": "KNN",
+      "scaling": "standard",
+      "cv_auc": 0.8334,
+      "cv_recall": 0.5329,
+      "cv_f1": 0.6086,
+      "cv_accuracy": 0.7606
+    },
+    {
+      "model": "KNN",
+      "scaling": "minmax",
+      "cv_auc": 0.8369,
+      "cv_recall": 0.5332,
+      "cv_f1": 0.6106,
+      "cv_accuracy": 0.7638
+    },
+    {
+      "model": "Decision Tree",
+      "scaling": "none",
+      "cv_auc": 0.8025,
+      "cv_recall": 0.8228,
+      "cv_f1": 0.6604,
+      "cv_accuracy": 0.7052
+    },
+    {
+      "model": "Decision Tree",
+      "scaling": "standard",
+      "cv_auc": 0.8025,
+      "cv_recall": 0.8228,
+      "cv_f1": 0.6604,
+      "cv_accuracy": 0.7052
+    },
+    {
+      "model": "Decision Tree",
+      "scaling": "minmax",
+      "cv_auc": 0.8025,
+      "cv_recall": 0.8228,
+      "cv_f1": 0.6604,
+      "cv_accuracy": 0.7052
+    },
+    {
+      "model": "Random Forest",
+      "scaling": "none",
+      "cv_auc": 0.8408,
+      "cv_recall": 0.7336,
+      "cv_f1": 0.6904,
+      "cv_accuracy": 0.7704
+    },
+    {
+      "model": "Random Forest",
+      "scaling": "standard",
+      "cv_auc": 0.8408,
+      "cv_recall": 0.7336,
+      "cv_f1": 0.6889,
+      "cv_accuracy": 0.7687
+    },
+    {
+      "model": "Random Forest",
+      "scaling": "minmax",
+      "cv_auc": 0.8415,
+      "cv_recall": 0.7336,
+      "cv_f1": 0.6904,
+      "cv_accuracy": 0.7704
+    },
+    {
+      "model": "SVM",
+      "scaling": "none",
+      "cv_auc": 0.7438,
+      "cv_recall": 0.1915,
+      "cv_f1": 0.2797,
+      "cv_accuracy": 0.6596
+    },
+    {
+      "model": "SVM",
+      "scaling": "standard",
+      "cv_auc": 0.8493,
+      "cv_recall": 0.5888,
+      "cv_f1": 0.6513,
+      "cv_accuracy": 0.7801
+    },
+    {
+      "model": "SVM",
+      "scaling": "minmax",
+      "cv_auc": 0.8373,
+      "cv_recall": 0.0467,
+      "cv_f1": 0.0809,
+      "cv_accuracy": 0.6661
+    }
+  ],
+  "clustering_comparison": [
+    {
+      "method": "K-Means",
+      "scaling": "none",
+      "k": 3,
+      "SSE": 2068129.51,
+      "Silhouette": 0.5203,
+      "smallest_cluster": 23,
+      "largest_cluster": 642,
+      "ARI_vs_other_method": 0.5939
+    },
+    {
+      "method": "Hierarchical (Ward)",
+      "scaling": "none",
+      "k": 3,
+      "SSE": 2202400.85,
+      "Silhouette": 0.6304,
+      "smallest_cluster": 18,
+      "largest_cluster": 703,
+      "ARI_vs_other_method": 0.5939
+    },
+    {
+      "method": "K-Means",
+      "scaling": "standard",
+      "k": 3,
+      "SSE": 4335.97,
+      "Silhouette": 0.195,
+      "smallest_cluster": 185,
+      "largest_cluster": 335,
+      "ARI_vs_other_method": 0.3122
+    },
+    {
+      "method": "Hierarchical (Ward)",
+      "scaling": "standard",
+      "k": 3,
+      "SSE": 4710.2,
+      "Silhouette": 0.1253,
+      "smallest_cluster": 185,
+      "largest_cluster": 345,
+      "ARI_vs_other_method": 0.3122
+    }
+  ]
+}

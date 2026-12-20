@@ -1,0 +1,6 @@
+,precision,recall,f1-score,support
+Non-Diabetic,0.8806,0.59,0.7066,100.0
+Diabetic,0.5287,0.8519,0.6525,54.0
+accuracy,0.6818,0.6818,0.6818,0.6818
+macro avg,0.7047,0.7209,0.6795,154.0
+weighted avg,0.7572,0.6818,0.6876,154.0

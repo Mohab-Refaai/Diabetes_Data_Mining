@@ -1,0 +1,59 @@
+{
+  "selected": "SVM",
+  "models": {
+    "Logistic Regression": "logistic_regression.joblib",
+    "KNN": "knn.joblib",
+    "Decision Tree": "decision_tree.joblib",
+    "Random Forest": "random_forest.joblib",
+    "SVM": "svm.joblib"
+  },
+  "features": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age"
+  ],
+  "risk_bands": [
+    [
+      0.0,
+      0.3,
+      "Low"
+    ],
+    [
+      0.3,
+      0.6,
+      "Moderate"
+    ],
+    [
+      0.6,
+      1.0001,
+      "High"
+    ]
+  ],
+  "best_params": {
+    "Logistic Regression": {
+      "C": 0.1
+    },
+    "KNN": {
+      "n_neighbors": 31,
+      "weights": "distance"
+    },
+    "Decision Tree": {
+      "max_depth": 3,
+      "min_samples_leaf": 20
+    },
+    "Random Forest": {
+      "max_depth": 4,
+      "max_features": "sqrt",
+      "min_samples_leaf": 1
+    },
+    "SVM": {
+      "C": 1.0,
+      "gamma": 0.01
+    }
+  }
+}

@@ -1,0 +1,5 @@
+method,scaling,k,SSE,Silhouette,smallest_cluster,largest_cluster,ARI_vs_other_method
+K-Means,none,3,2068129.51,0.5203,23,642,0.5939
+Hierarchical (Ward),none,3,2202400.85,0.6304,18,703,0.5939
+K-Means,standard,3,4335.97,0.195,185,335,0.3122
+Hierarchical (Ward),standard,3,4710.2,0.1253,185,345,0.3122

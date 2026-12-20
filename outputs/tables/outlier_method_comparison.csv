@@ -1,0 +1,4 @@
+method,threshold,flagged_records,flagged_pct,flagged_cells,n_Pregnancies,n_Glucose,n_BloodPressure,n_SkinThickness,n_Insulin,n_BMI,n_DiabetesPedigreeFunction,n_Age
+Standard Deviation,2.0,195,25.39,246,34,39,30,13,20,24,39,47
+IQR,1.5,84,10.94,91,4,0,14,3,24,8,29,9
+Z-Score,3.0,37,4.82,42,4,0,8,2,8,4,11,5

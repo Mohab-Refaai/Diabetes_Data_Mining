@@ -1,0 +1,10 @@
+,missing_count,missing_pct
+Pregnancies,0,0.0
+Glucose,5,0.65
+BloodPressure,35,4.56
+SkinThickness,227,29.56
+Insulin,374,48.7
+BMI,11,1.43
+DiabetesPedigreeFunction,0,0.0
+Age,0,0.0
+Outcome,0,0.0

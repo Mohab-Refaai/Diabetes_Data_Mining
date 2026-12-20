@@ -1,0 +1,4 @@
+Cluster,Size,Size_%,Pregnancies,Glucose,BloodPressure,SkinThickness,Insulin,BMI,DiabetesPedigreeFunction,Age
+0,642,83.6,3.89,117.17,72.29,28.65,112.57,31.94,0.45,33.08
+1,103,13.4,3.69,140.1,73.57,31.16,232.2,35.0,0.58,34.28
+2,23,3.0,3.35,164.26,70.43,32.65,515.22,35.45,0.62,33.0

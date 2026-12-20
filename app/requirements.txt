@@ -1,0 +1,11 @@
+# Runtime dependencies for the Streamlit app (used by Streamlit Community Cloud,
+# which reads the requirements file next to the entry point first).
+# Pinned to the versions the saved models in outputs/models were trained with.
+streamlit==1.52.2
+pandas==2.3.3
+numpy==2.3.5
+scikit-learn==1.8.0
+scipy==1.17.1
+joblib==1.5.3
+matplotlib==3.10.8
+seaborn==0.13.2

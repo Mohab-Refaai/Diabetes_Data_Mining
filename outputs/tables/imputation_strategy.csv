@@ -1,0 +1,9 @@
+,skewness,strategy
+Pregnancies,0.902,median
+Glucose,0.531,median
+BloodPressure,0.134,mean
+SkinThickness,0.691,median
+Insulin,2.166,median
+BMI,0.594,median
+DiabetesPedigreeFunction,1.92,median
+Age,1.13,median

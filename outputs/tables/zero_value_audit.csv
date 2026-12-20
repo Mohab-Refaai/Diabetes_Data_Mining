@@ -1,0 +1,9 @@
+feature,zero_count,zero_pct,zero_is_valid,decision
+Pregnancies,111,14.45,True,kept (valid value)
+Glucose,5,0.65,False,"converted to NaN, imputed"
+BloodPressure,35,4.56,False,"converted to NaN, imputed"
+SkinThickness,227,29.56,False,"converted to NaN, imputed"
+Insulin,374,48.7,False,"converted to NaN, imputed"
+BMI,11,1.43,False,"converted to NaN, imputed"
+DiabetesPedigreeFunction,0,0.0,True,kept (valid value)
+Age,0,0.0,True,kept (valid value)

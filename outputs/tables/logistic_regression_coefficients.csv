@@ -1,0 +1,9 @@
+,coefficient,odds_ratio_per_1sd
+Glucose,1.0237,2.7836
+BMI,0.5987,1.8197
+Pregnancies,0.3206,1.378
+DiabetesPedigreeFunction,0.2557,1.2914
+Age,0.1889,1.208
+SkinThickness,0.059,1.0608
+BloodPressure,0.0179,1.018
+Insulin,0.0163,1.0164
