@@ -50,7 +50,7 @@ Diabetes_Data_Mining/
 │   ├── build_notebook.py    writes the notebook
 │   └── run_all.py           executes the notebook end-to-end, then builds the report
 ├── tests/test_pipeline.py   pytest sanity tests (10 tests)
-├── .streamlit/config.toml   GUI theme and port (8765)
+├── .streamlit/config.toml   GUI theme
 ├── CHECKLIST.md             requirements checklist with evidence
 ├── requirements.txt
 └── README.md
@@ -89,8 +89,11 @@ python report/build_report.py          # report only (needs the notebook outputs
 streamlit run app/app.py
 ```
 
-Run it from the project root. The app opens at **http://localhost:8765**. The port is set in
-`.streamlit/config.toml`; you can override it with `--server.port`.
+Run it from the project root. The app opens at **http://localhost:8501** (Streamlit's default).
+If that port is busy, pick another one: `streamlit run app/app.py --server.port 8765`.
+
+**Live version:** https://diabetes-data-mining.streamlit.app (Streamlit Community Cloud, deployed
+from this repository's `main` branch with Python 3.11; it installs `app/requirements.txt`).
 
 | Page | What it does |
 |---|---|
