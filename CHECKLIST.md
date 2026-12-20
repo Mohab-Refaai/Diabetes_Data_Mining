@@ -137,6 +137,8 @@ Status: **Completed** (implemented *and* executed/tested), **Not Applicable** (w
 | QA 12 Final ZIP | Completed | `D:\Downloads\Diabetes_Data_Mining.zip` |
 | QA 13 GitHub repository | Completed | https://github.com/Mohab-Refaai/Diabetes_Data_Mining (public, branch `main`) |
 | QA 14 Streamlit Community Cloud deployment | Completed | https://diabetes-data-mining.streamlit.app (Python 3.11, `app/requirements.txt`); all 6 pages opened with no errors; Dashboard, LR/SVM test metrics, clustering (SSE 4,336, silhouette 0.195), outliers (SD 195 records) and Model Comparison best params match the notebook |
+| QA 15 Commented notebook | Completed | every code cell preceded by a *What this cell does* note (53/53) and every statement commented (checked by script: 0 uncommented); original 50 cells unchanged in code (AST comparison); Part 6 final results tables added; re-executed: 53/53 cells, 0 errors, identical results |
+| QA 16 Report additions | Completed | Executive Summary with results tables, §3.7 commented notebook excerpt, §4.7 live links + GUI requirement table, Appendix A requirements coverage; 34 pages, rendered pages reviewed |
 
 ## Known limitations
 * Single, small, population-specific dataset and one train/test split (CV is used for tuning). There is no external validation.

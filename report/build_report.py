@@ -157,7 +157,7 @@ def figure(name, caption, width=W, max_h=11.5 * cm, folder=FIG):
                                Paragraph(f"<b>Figure {fig_no[0]}.</b> {caption}", S["caption"])]))
 
 
-def table(df: pd.DataFrame, caption: str, col_w=None, fmt=None, index=False, font=7.6):
+def table(df: pd.DataFrame, caption: str, col_w=None, fmt=None, index=False, font=7.6, keep=True):
     d = df.reset_index() if index else df.copy()
     fmt = fmt or {}
     rows = [[Paragraph(str(c), S["cellb"]) for c in d.columns]]
@@ -180,7 +180,12 @@ def table(df: pd.DataFrame, caption: str, col_w=None, fmt=None, index=False, fon
         ("TOPPADDING", (0, 0), (-1, -1), 2.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),
     ]))
     tab_no[0] += 1
-    story.append(KeepTogether([t, Spacer(1, 3), Paragraph(f"<b>Table {tab_no[0]}.</b> {caption}", S["caption"])]))
+    cap = Paragraph(f"<b>Table {tab_no[0]}.</b> {caption}", S["caption"])
+    if keep:
+        story.append(KeepTogether([t, Spacer(1, 3), cap]))
+    else:
+        # long table: may split across pages (header row repeats)
+        story.append(t); story.append(Spacer(1, 3)); story.append(cap)
 
 
 def T(name, **kw):
@@ -271,6 +276,50 @@ story += [Spacer(1, 2.5 * cm),
 toc = TableOfContents()
 toc.levelStyles = [S["toc1"], S["toc2"]]
 story += [Paragraph("Contents", S["h1"].clone("toch", textColor=INK)), toc, PageBreak()]
+
+# ====================================================================== EXECUTIVE SUMMARY
+LIVE_APP = "https://diabetes-data-mining.streamlit.app"
+REPO = "https://github.com/Mohab-Refaai/Diabetes_Data_Mining"
+out_i = out_tab.set_index("method")
+c_std0 = clu[clu.scaling == "standard"].set_index("method")
+H1("Executive Summary")
+P(f"<b>Problem.</b> Using the Pima Indians Diabetes Database ({R['dataset']['rows']} patients, {len(C.FEATURES)} medical "
+  "features, binary target <i>Outcome</i>), the project (1) predicts whether a patient is diabetic, (2) segments patients "
+  "into groups with similar profiles and (3) flags unusual measurements. Three of the four required data-mining topics are "
+  "covered: <b>outlier detection</b> (Standard Deviation, IQR, Z-score), <b>classification</b> (Logistic Regression, KNN, "
+  "Decision Tree, Random Forest, SVM, plus a majority baseline) and <b>clustering</b> (K-Means and hierarchical/Ward). "
+  "Association rules (Apriori) were not used because the data are continuous measurements, not transactions.")
+P("<b>Data processing.</b> Impossible zeros in Glucose, BloodPressure, SkinThickness, Insulin and BMI were converted to "
+  "missing values (Pregnancies = 0 is valid and kept); missing values were imputed with the median (skewed features) or "
+  "the mean (BloodPressure); no duplicates, ID columns or categorical variables existed; valid extreme values were kept; "
+  "unscaled, StandardScaler and MinMaxScaler versions were created; a stratified 80/20 split (random_state = 42) was made "
+  "and all imputation/scaling for classification was fitted on the training data only (no leakage).")
+key = cls[["Accuracy", "Precision", "Recall", "F1", "ROC_AUC", "CV_AUC"]].reset_index()
+table(key.rename(columns={"ROC_AUC": "ROC-AUC", "CV_AUC": "CV-AUC"}),
+      f"Key classification results on the held-out test set ({n_test} patients, threshold 0.5). Full table with "
+      "specificity, PR-AUC and confusion-matrix counts in Section 4.3.",
+      col_w=[4.2 * cm] + [2.05 * cm] * 6,
+      fmt={c: "{:.3f}" for c in ["Accuracy", "Precision", "Recall", "F1", "ROC-AUC", "CV-AUC"]})
+table(pd.DataFrame([
+    ["Outlier detection", "Standard Deviation (k = 2)", f"{int(out_i.loc['Standard Deviation', 'flagged_records'])} records flagged ({out_i.loc['Standard Deviation', 'flagged_pct']:.2f} %)"],
+    ["Outlier detection", "IQR (k = 1.5)", f"{int(out_i.loc['IQR', 'flagged_records'])} records flagged ({out_i.loc['IQR', 'flagged_pct']:.2f} %)"],
+    ["Outlier detection", "Z-score (t = 3)", f"{int(out_i.loc['Z-Score', 'flagged_records'])} records flagged ({out_i.loc['Z-Score', 'flagged_pct']:.2f} %)"],
+    ["Clustering", f"K-Means, K = {K_}, standardised", f"SSE {c_std0.loc['K-Means', 'SSE']:,.0f} · silhouette {c_std0.loc['K-Means', 'Silhouette']:.3f}"],
+    ["Clustering", f"Hierarchical (Ward), K = {K_}", f"SSE {c_std0.loc['Hierarchical (Ward)', 'SSE']:,.0f} · silhouette {c_std0.loc['Hierarchical (Ward)', 'Silhouette']:.3f}"],
+    ["Classification", "Selected model (best CV AUC)", f"{sel}: CV-AUC {cls.loc[sel, 'CV_AUC']:.3f}, test AUC {cls.loc[sel, 'ROC_AUC']:.3f}"],
+    ["Classification", "Highest test Recall", f"{cs['best_test_recall'][0]} ({cs['best_test_recall'][1]:.3f})"],
+    ["Classification", "Highest test F1 / ROC-AUC", f"{cs['best_test_f1'][0]} ({cs['best_test_f1'][1]:.3f} / {cs['best_test_auc'][1]:.3f})"],
+], columns=["Topic", "Method", "Result"]), "Key outlier-detection, clustering and classification results.",
+    col_w=[3.4 * cm, 5.6 * cm, 7.5 * cm])
+P("<b>Main findings.</b> Glucose is the strongest predictor, followed by BMI and age/pregnancies. All classifiers clearly "
+  "beat the majority baseline, but differences between them (0.01–0.04 AUC) are small for a 154-patient test set. For "
+  "screening, Recall (not missing diabetic patients) matters most. Clustering finds three interpretable but weakly "
+  "separated patient segments. Scaling is essential for SVM, KNN and K-Means.")
+P(f"<b>Deliverables.</b> Executed Jupyter notebook with a note above every cell and a comment on every line "
+  f"(<font name='DejaVuMono' size='8'>notebooks/Diabetes_Data_Mining.ipynb</font>); Streamlit GUI running online at "
+  f"<link href='{LIVE_APP}' color='#257de0'>{LIVE_APP}</link>; source code on GitHub at "
+  f"<link href='{REPO}' color='#257de0'>{REPO}</link>. Appendix A maps every requirement of the project brief to where it is met.")
+story.append(PageBreak())
 
 # ====================================================================== SECTION 1
 H1("1. Problem Domain and Objectives")
@@ -438,6 +487,33 @@ H2("3.5 Clustering")
 code_block(extract(src / "clustering.py", "prepare_matrix", "kmeans_scan", "choose_k", "cluster_profiles"))
 H2("3.6 GUI: how a page calls the algorithms (excerpt)")
 code_block(extract(ROOT / "app" / "app.py", "train_cached", "full_comparison"))
+
+H2("3.7 Analysis notebook: commented cells (excerpt)")
+nb_path = ROOT / "notebooks" / "Diabetes_Data_Mining.ipynb"
+nb_cells = json.loads(nb_path.read_text(encoding="utf-8"))["cells"]
+n_code = sum(c["cell_type"] == "code" for c in nb_cells)
+P(f"The notebook <font name='DejaVuMono' size='8'>notebooks/Diabetes_Data_Mining.ipynb</font> has {n_code} code cells. "
+  "Each one is preceded by a <i>What this cell does</i> note, and every line of code carries a comment. The notebook "
+  "is executed top-to-bottom and saved with its outputs. Two cells are reproduced below exactly as they appear in the "
+  "notebook (lines longer than the page are wrapped and marked ↪).")
+
+
+def _wrap_code(src, width=112):
+    out = []
+    for line in src.splitlines():
+        while len(line) > width:
+            out.append(line[:width])
+            line = "    ↪ " + line[width:]
+        out.append(line)
+    return "\n".join(out)
+
+
+for marker in ("out_table, out_res = O.compare_methods(X_out)", "manual = {\"Accuracy\""):
+    i = next(j for j, c in enumerate(nb_cells) if c["cell_type"] == "code" and marker in "".join(c["source"]))
+    what = "".join(nb_cells[i - 1]["source"]).replace("> **What this cell does:**", "").strip()
+    # keep the note and its cell on one page
+    story.append(KeepTogether([Paragraph(f"<b>What this cell does:</b> {what}", S["body"]),
+                               Preformatted(_wrap_code("".join(nb_cells[i]["source"])), S["code"])]))
 story.append(PageBreak())
 
 # ====================================================================== SECTION 4
@@ -597,6 +673,19 @@ H2("4.7 Interactive GUI (Streamlit)")
 P("The GUI (<font name='DejaVuMono' size='8'>streamlit run app/app.py</font>) calls the same <font name='DejaVuMono' size='8'>src/</font> "
   "functions as the notebook — nothing is hard-coded; the classification page reproduced the notebook's test metrics "
   "exactly during testing. Screenshots below were captured from the running application.")
+P(f"<b>Live version:</b> <link href='{LIVE_APP}' color='#257de0'>{LIVE_APP}</link> (Streamlit Community Cloud, deployed "
+  f"from the <font name='DejaVuMono' size='8'>main</font> branch of <link href='{REPO}' color='#257de0'>{REPO}</link>). "
+  "On the deployed app all six pages were opened and the Dashboard counts, the Logistic Regression and SVM test metrics, "
+  "the clustering SSE/silhouette, the outlier counts and the tuned parameters matched the notebook.")
+table(pd.DataFrame([
+    ["Load data", "Default Pima dataset with one click, or upload a CSV (schema and value ranges validated)."],
+    ["Choose method", "Dropdowns for classifier (LR, KNN, DT, RF, SVM), outlier method (SD, IQR, Z-score) and clustering (K-Means, Hierarchical)."],
+    ["Parameters", "Threshold k / t, number of clusters K, linkage, scaling and each model's key hyper-parameters (the train/test split is fixed at 80/20, seed 42, so results stay comparable with the notebook)."],
+    ["Run and results", "Predicted class + probability + risk band, flagged records, cluster labels; each with CSV download."],
+    ["Plots", "Score histogram with threshold, 2-D scatter / PCA coloured by label, ROC and PR curves, confusion matrix, profiles."],
+    ["Evaluation", "Confusion matrix, Accuracy, Precision, Recall, F1, ROC-AUC (classification); SSE and silhouette (clustering)."],
+], columns=["GUI requirement", "How the Streamlit app meets it"]), "GUI minimum features and how they are implemented.",
+    col_w=[3.4 * cm, 13.1 * cm])
 gui = C.FIGURES / "gui"
 for f, cap in [("gui_01_dashboard.jpg", "Dashboard: record counts, class distribution, feature statistics, data preview."),
                ("gui_02_data_explorer.jpg", "Data Explorer: CSV upload (validated), default dataset, missing values, distributions, correlation."),
@@ -616,6 +705,49 @@ bullets([
     "Univariate outlier methods differ mainly in strictness; IQR is the most appropriate for these skewed variables, and flagged values should be verified rather than deleted.",
     "<b>Limitations:</b> single small population; heavy imputation of Insulin and SkinThickness; one train/test split (CV used for tuning); no external validation; risk bands are illustrative; this is not a diagnostic tool.",
 ])
+
+story.append(PageBreak())
+H1("Appendix A. Requirements Coverage")
+P("Each requirement of the project brief, how it was implemented, and where to find it. "
+  "<i>NB</i> = notebook part, <i>§</i> = section of this report.")
+req = [
+    ["1", "Real dataset and a clear goal", "Pima Indians Diabetes Database (768 × 9), verified against a second mirror; goal: predict, segment, flag", "NB 1.1–1.3, §1.1–1.3"],
+    ["1", "Problem domain, objective, techniques and why", "Healthcare analytics; screening / segmentation / data-quality objectives; technique-fit table", "NB 1.1–1.6, §1.1–1.4"],
+    ["2.1", "Missing values: isnull().sum(), % per column, impute (median if skewed)", "Explicit + hidden (zero) missingness audited; median for skewed features, mean for BloodPressure", "NB 2.2, §2.2"],
+    ["2.2", "Remove irrelevant variables (ID / constant)", "Checked automatically; none exist, nothing dropped", "NB 2.3, §2.3"],
+    ["2.3", "Remove duplicates with duplicated()", "0 duplicates found; 768 records kept", "NB 2.4, §2.3"],
+    ["2.4", "Box plots; fix only real data errors; keep valid outliers", "Raw and before/after box plots; impossible zeros fixed; extremes kept for Part 4-A", "NB 2.5, §2.4"],
+    ["2.5", "Unscaled + StandardScaler and/or MinMaxScaler versions", "All three versions saved in data/processed; effect compared in Part 5", "NB 2.8, 5.2–5.3, §2.5, §4.6"],
+    ["2.6", "Whitespace / inconsistent entries", "Names and text stripped and unified; no text columns present", "NB 2.1, §2.3"],
+    ["2.7", "Logical arrangement", "One patient per row, features in columns, unique RangeIndex (asserted)", "NB 2.7, §2.3"],
+    ["2.8", "Categorical encoding", "Not applicable: no categorical variables (all numeric, target already 0/1)", "NB 2.6, §2.3"],
+    ["3", "Line plot", "Not applicable: no time column; documented with a placeholder figure (elbow curve used where x is ordered)", "NB 3.1, §4.1"],
+    ["3", "Bar chart and pie chart of classes", "Class bar chart and pie chart", "NB 3.2, §4.1"],
+    ["3", "Histograms + Q-Q plot", "Histograms of all features by class; Q-Q plots of key features", "NB 3.3–3.4, §4.1"],
+    ["3", "Box plots before and after cleaning", "Raw and before/after box plots", "NB 2.5, §4.1"],
+    ["3", "Scatter / bubble plot", "Glucose vs BMI scatter by class; bubble size = Age", "NB 3.7–3.8, §4.1"],
+    ["3", "Score plot with threshold line", "Outlier-score histogram per method with the threshold as a vertical line", "NB 4-A, §4.2"],
+    ["4.1", "Inputs and outputs", "X = 8 cleaned features (Outcome never an input); outputs = flags, class + probability, cluster labels", "NB 4-A/B/C, §2.6–2.8"],
+    ["4.2", "Outlier detection: SD, IQR, Z-score", "All three implemented with configurable thresholds and compared", "NB 4-A, §2.8, §4.2"],
+    ["4.2", "At least 3 classifiers", "5 classifiers (LR, KNN, DT, RF, SVM) + majority baseline, tuned by 5-fold CV", "NB 4-B, §2.6, §4.3"],
+    ["4.2", "Clustering: K-Means and hierarchical", "K-Means and Agglomerative (Ward), K chosen by elbow + silhouette", "NB 4-C, §2.7, §4.4"],
+    ["4.2", "Association rules (Apriori)", "Not used: continuous data, no transactions; the brief requires one or more topics", "NB 1.6, §1.4"],
+    ["4.3", "Stratified split / CV; confusion matrix, Precision, Recall, F1, Accuracy", "Stratified 80/20 split + 5-fold stratified CV; all metrics in tables", "NB 4-B, 6, §4.3"],
+    ["4.3", "ROC + AUC; Precision-Recall curve", "ROC and PR curves for all models on shared axes; AUC verified by hand", "NB 4-B, §4.3"],
+    ["4.3", "SSE for unlabeled data", "SSE (and silhouette) for K = 2–10 and for the chosen K", "NB 4-C, 5.3, §4.4–4.5"],
+    ["5", "ROC curves of methods on the same axes", "One figure with all five classifiers", "NB 4-B, §4.3"],
+    ["5", "Bar chart of Precision / Recall / F1 / AUC", "Grouped metric bar chart per classifier", "NB 4-B, §4.3"],
+    ["5", "Comparison tables", "Classification, outlier and clustering comparison tables; scaling effect", "NB 5, 6, §4.2–4.6"],
+    ["6", "GUI: load data (upload / default)", "Streamlit Data Explorer: CSV upload with validation or default dataset", "app/app.py, §4.7"],
+    ["6", "GUI: choose method and parameters", "Dropdowns and sliders for every method and its key parameters", "app/app.py, §4.7"],
+    ["6", "GUI: run, output table, at least 2 plots", "Prediction / flagged / cluster tables with CSV download; several plots per page", "app/app.py, §4.7"],
+    ["6", "GUI: evaluation metrics", "Confusion matrix, Precision/Recall/F1/AUC; SSE and silhouette", "app/app.py, §4.7"],
+    ["7", "PDF report with 4 sections", "§1 Problem, §2 Steps, §3 Source code, §4 Visualisations and tables", "this report"],
+    ["7", "Source code, GUI files and data in one compressed folder", "Diabetes_Data_Mining.zip: src/, app/, notebooks/, data/, outputs/, report/, tests/", "README.md"],
+]
+table(pd.DataFrame(req, columns=["Brief", "Requirement", "How it is met", "Where"]),
+      "Requirements coverage. Every row was implemented and executed except the three marked 'not applicable' / 'not used' (encoding, line plot, Apriori), each justified by the data.",
+      col_w=[1.4 * cm, 4.5 * cm, 7.1 * cm, 3.5 * cm], keep=False)
 
 doc = Doc(str(OUT), pagesize=A4, leftMargin=2 * cm, rightMargin=2 * cm, topMargin=1.8 * cm, bottomMargin=2 * cm,
           title="Diabetes Risk Analysis & Patient Segmentation Using Data Mining Techniques",
